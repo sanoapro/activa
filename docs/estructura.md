@@ -88,6 +88,11 @@ Presentacion-activa/
 │   │   ├── index.html            Motor del Piloto · sin contacto · colegios con código, sin nombre
 │   │   ├── og.png · og-source.html
 │   │   └── README.md
+│   ├── organizacion/             INTERNA, SOLO LIGA DIRECTA: organigrama y tareas del equipo, ene–jun 2027
+│   │   ├── index.html            Sin nombres de colegios, teléfonos ni precios
+│   │   ├── img/                  Fotos del equipo, 240 px
+│   │   ├── og.png · og-source.html
+│   │   └── README.md
 │   ├── sector-publico-jalisco/   Ficha técnica para el sector público de Jalisco
 │   │   ├── index.html            Sin JS; el detalle va en <details>
 │   │   ├── img/                  Fotos del contacto
