@@ -1,6 +1,6 @@
 # Organización, enero a junio de 2027
 
-Página **interna** para el equipo de activa: organigrama, camino de cada colegio en seis niveles,
+Página **interna** para el equipo de activa: funciones de cada persona, camino de cada colegio en seis niveles,
 cierres y renovaciones, tareas fijas y horario de la reunión de equipo del 7 al 10 de enero de 2027.
 
 Se publica en <https://sanoapro.github.io/activa/paginas/organizacion/>. **Solo por liga directa:**

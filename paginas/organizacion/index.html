@@ -65,34 +65,21 @@ h1{font-size:clamp(34px,4.6vw,56px);line-height:1.05;font-weight:600}
 /* personas */
 .av{width:54px;height:54px;border-radius:50%;object-fit:cover;flex-shrink:0;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--k)}
 
-/* organigrama: Juan arriba, Josué y Martín en una sola tarjeta con sus áreas, y el equipo debajo */
-.org{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:22px 14px 20px;box-shadow:var(--sh1)}
-.jefe{display:flex;align-items:center;gap:16px;width:fit-content;margin:0 auto 26px;padding:12px 28px 12px 14px;border-radius:22px;background:var(--k-t)}
-.jefe .av,.par .av{width:74px;height:74px}
-.jefe b,.par h2{font-size:24px;line-height:1.1;letter-spacing:-.02em;font-weight:700}
-.jefe small{display:block;font-size:15px;line-height:1.35;margin-top:4px}
-.par{max-width:1010px;margin:0 auto;padding:18px;border-radius:24px;background:linear-gradient(90deg,#e8f0fe,#e6f4ea)}
-.jefe,.par{position:relative}
-.jefe::after,.par::after{content:"";position:absolute;left:50%;top:100%;height:26px;border-left:2px solid var(--line)}
-.dupla{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:16px}
-.dupla h2{margin:0}
-.dupla .av+.av{margin-left:-12px}
-.dupla div{display:flex}
-.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.area{background:var(--white);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.area h3{font-size:18px}
-.gente{list-style:none;display:grid;position:relative;margin-top:24px}
-.g6{grid-template-columns:repeat(4,1fr) 2.1fr 1.15fr;margin-top:26px}
-.g3{grid-template-columns:repeat(3,1fr)}
-.g3::before{content:"";position:absolute;left:50%;top:-24px;height:24px;border-left:2px solid var(--line)}
-.gente>li{position:relative;padding:24px 8px 0;text-align:center}
-.gente>li::before{content:"";position:absolute;left:50%;top:0;height:18px;border-left:2px solid var(--line)}
-.gente>li::after{content:"";position:absolute;left:0;right:0;top:0;border-top:2px solid var(--line)}
-.gente>li:first-child::after{left:50%}
-.gente>li:last-child::after{right:50%}
-.yo .av{margin:0 auto 10px}
-.yo b{display:block;font-size:17px;line-height:1.2}
-.yo small{display:block;font-size:14px;line-height:1.35;color:var(--ink2);margin-top:3px}
+/* el equipo: una tarjeta por persona con el resumen de sus funciones */
+.juan{display:flex;align-items:center;justify-content:center;gap:18px;padding:14px 20px;border-radius:26px;background:var(--k-t);margin-bottom:16px}
+.juan .av{width:84px;height:84px}
+.juan h3,.per h3{font-size:24px;line-height:1.1}
+.juan p{font-size:16px;margin-top:4px}
+.equipo{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.per{grid-column:span 2;background:var(--white);border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--sh1);display:flex;flex-direction:column;gap:16px}
+.per.lid{grid-column:span 3;background:var(--k-t);border-color:transparent;box-shadow:none}
+.cara{display:flex;align-items:center;gap:18px}
+.cara .av{width:84px;height:84px}
+.lid .av{width:104px;height:104px}
+.lid h3{font-size:29px}
+.cara p{font-size:15.5px;line-height:1.35;font-weight:700;color:var(--k-d);margin-top:5px}
+.niv{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-size:15px;color:var(--ink2)}
+.lid .niv{border-color:rgba(60,64,67,.25);color:var(--ink)}
 .junta{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:6px 14px;flex-wrap:wrap;text-align:center;padding:14px 22px;border-radius:20px;background:#fef7e0;font-size:16px}
 
 /* camino */
@@ -166,19 +153,8 @@ a.res:hover h3{text-decoration:underline}
   .cuatro{grid-template-columns:1fr 1fr}
   .camino{grid-template-columns:1fr 1fr}
 }
-/* en pantallas chicas el organigrama se vuelve lista: cada quien debajo de su jefe */
-@media (max-width:1080px){
-  .org{padding:16px}
-  .jefe::after,.par::after,.g3::before,.gente>li::before,.gente>li::after{display:none}
-  .jefe{margin-bottom:16px}
-  .g6,.g3{grid-template-columns:1fr}
-  .gente{margin:16px 0 0 20px;padding-left:14px;gap:14px;border-left:2px solid var(--line)}
-  .gente>li{padding:0;text-align:left}
-  .yo{display:grid;grid-template-columns:54px 1fr;column-gap:16px;align-items:center}
-  .yo .av{margin:0 0 0 5px;grid-row:1 / span 2}
-  .yo b{align-self:end}.yo small{align-self:start}
-}
-@media (max-width:860px){.areas{grid-template-columns:minmax(0,1fr)}.tres{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1000px){.per{grid-column:span 3}.per:last-child{grid-column:span 6}}
+@media (max-width:860px){.tres{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){
   .camino,.dos,.cuatro{grid-template-columns:1fr}
   .fila{grid-template-columns:minmax(0,1fr);gap:6px}
@@ -186,10 +162,9 @@ a.res:hover h3{text-decoration:underline}
   .pausa{gap:4px}
   .pausa p+p{padding:8px 0}
   .gran .cab{gap:12px}
-  .par{padding:14px}
-  .par .av{width:62px;height:62px}
-  .dupla{gap:12px}
-  .par h2{font-size:21px}
+  .equipo{grid-template-columns:minmax(0,1fr)}
+  .per,.per.lid,.per:last-child{grid-column:auto;padding:18px}
+  .lid .av{width:84px;height:84px}
   .res{padding:16px 18px}
   .res .n{font-size:42px}
   .marcas img{height:26px}
@@ -197,7 +172,7 @@ a.res:hover h3{text-decoration:underline}
 @media print{
   @page{size:letter landscape;margin:9mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .org,.paso,.gran,.blo,.res{break-inside:avoid;box-shadow:none}
+  .per,.paso,.gran,.blo,.res{break-inside:avoid;box-shadow:none}
   h2{break-after:avoid}
   .sec,.hero{padding:14px 0}
 }
@@ -224,33 +199,31 @@ a.res:hover h3{text-decoration:underline}
     <a class="k-blue" href="#reunion">Reunión del 7 al 10 de enero</a>
   </nav>
 
-  <div class="org" id="equipo">
-    <div class="jefe k-yel"><img class="av" src="img/juan.webp" alt=""><div><b>Juan</b><small>Dirección de activa</small></div></div>
-    <div class="par">
-      <div class="dupla"><div><img class="av k-blue" src="img/josue.webp" alt=""><img class="av k-grn" src="img/martin.webp" alt=""></div><h2>Josué y Martín</h2></div>
-      <div class="areas">
-        <div class="area k-blue"><h3>Captación y clientes</h3><div class="quien"><span><img src="img/josue.webp" alt="">Josué</span></div>
-          <ul class="puntos"><li>Conoce y clasifica a los clientes</li><li>Tiendas virtuales</li><li>Da seguimiento a Beto, Fer, Zeni, Roberto y Vicky</li></ul></div>
-        <div class="area k-yel"><h3>Cierres y renovaciones</h3><div class="quien"><span><img src="img/josue.webp" alt="">Josué</span><span><img src="img/martin.webp" alt="">Martín</span></div>
-          <ul class="puntos"><li>Cartas de intención y números finales</li><li>Cierres, con el encargado de cada colegio</li><li>Renovaciones</li></ul></div>
-        <div class="area k-grn"><h3>Contratos y documentos</h3><div class="quien"><span><img src="img/martin.webp" alt="">Martín</span></div>
-          <ul class="puntos"><li>Contratos</li><li>Recoge las Chromebooks de los colegios que ya acabaron</li><li>Da seguimiento a Alejandro</li></ul></div>
-      </div>
-    </div>
-    <ul class="gente g6">
-        <li class="k-red"><div class="yo"><img class="av" src="img/beto.webp" alt=""><b>Beto</b><small>Llamadas y citas</small></div></li>
-        <li class="k-yel"><div class="yo"><img class="av" src="img/fernanda.webp" alt=""><b>Fer</b><small>Citas, videollamadas y consola de Google</small></div></li>
-        <li class="k-grn"><div class="yo"><img class="av" src="img/zeni.webp" alt=""><b>Zeni</b><small>Videollamadas, anexos, contratos y Chromebooks</small></div></li>
-        <li class="k-blue"><div class="yo"><img class="av" src="img/roberto.webp" alt=""><b>Roberto</b><small>TI de los pilotos, Chromebooks y tiendas virtuales</small></div></li>
-        <li class="k-red"><div class="yo"><img class="av" src="img/vicky.webp" alt=""><b>Vicky</b><small>Seguimiento académico de los pilotos y de los coaches</small></div>
-          <ul class="gente g3">
-            <li class="k-yel"><div class="yo"><img class="av" src="img/nohemy.webp" alt=""><b>Nohemy</b><small>Coach, pilotos antiguos y nuevos</small></div></li>
-            <li class="k-grn"><div class="yo"><img class="av" src="img/miguel.webp" alt=""><b>Miguel</b><small>Coach, pilotos antiguos</small></div></li>
-            <li class="k-blue"><div class="yo"><img class="av" src="img/judith.webp" alt=""><b>Judith</b><small>Coach, pilotos nuevos</small></div></li>
-          </ul>
-        </li>
-        <li class="k-yel"><div class="yo"><img class="av" src="img/alejandro.webp" alt=""><b>Alejandro</b><small>Elaboración de contratos y documentos</small></div></li>
-    </ul>
+  <h2 id="equipo">El equipo y sus funciones</h2>
+  <div class="juan k-yel"><img class="av" src="img/juan.webp" alt=""><div><h3>Juan</h3><p>Dirección de activa</p></div></div>
+  <div class="equipo" id="rejEquipo">
+    <article class="per k-blue lid"><div class="cara"><img class="av" src="img/josue.webp" alt=""><div><h3>Josué</h3><p>Clientes, cierres, renovaciones y tiendas virtuales</p></div></div>
+      <ul class="puntos"><li>Entra siempre a la cita de decisión, conoce al cliente y lo clasifica: piloto, venta directa o no será cliente</li><li>Lleva con Martín las cartas de intención, los números finales, los cierres y las renovaciones</li><li>Construye con Roberto las tiendas virtuales de todos los colegios</li><li>Da seguimiento a Beto, Fer, Zeni, Roberto y Vicky</li><li>Se reúne cada semana con Martín para revisar números, colegios detenidos, pilotos, cierres y renovaciones</li></ul><p class="niv">Camino de cada colegio: niveles 3, 5 y 6</p></article>
+    <article class="per k-grn lid"><div class="cara"><img class="av" src="img/martin.webp" alt=""><div><h3>Martín</h3><p>Cierres, renovaciones y contratos</p></div></div>
+      <ul class="puntos"><li>Lleva con Josué las cartas de intención, los números finales, los cierres y las renovaciones</li><li>Lleva con Alejandro los documentos y los contratos hasta la firma</li><li>Recoge las Chromebooks de los colegios que ya acabaron</li><li>Da seguimiento a Alejandro</li><li>Se reúne cada semana con Josué para revisar números, colegios detenidos, pilotos, cierres y renovaciones</li></ul><p class="niv">Camino de cada colegio: niveles 5 y 6</p></article>
+    <article class="per k-yel"><div class="cara"><img class="av" src="img/fernanda.webp" alt=""><div><h3>Fer</h3><p>Citas, videollamadas y consola de Google</p></div></div>
+      <ul class="puntos"><li>Llama a los colegios, hace citas, envía materiales y promueve eventos</li><li>Presenta upgrade edu en videollamada, resuelve dudas y motiva al colegio a hacer el pilotaje</li><li>Hace la cita virtual para que Josué atienda al cliente</li><li>Participa en el cierre de los colegios que tiene a su cargo</li><li>Consigue la lista de colegios que necesitan la consola de Google, confirma uno por uno y la pone</li></ul><p class="niv">Camino de cada colegio: niveles 1, 2, 3 y 5</p></article>
+    <article class="per k-red"><div class="cara"><img class="av" src="img/beto.webp" alt=""><div><h3>Beto</h3><p>Llamadas y citas</p></div></div>
+      <ul class="puntos"><li>Busca a los colegios que no concretaron su taller o lo dejaron a la mitad</li><li>Busca a los que necesitan la primera presentación o siguen sin piloto</li><li>Hace la cita para la videollamada y la confirma con el colegio</li><li>Envía materiales y promueve eventos</li></ul><p class="niv">Camino de cada colegio: nivel 1</p></article>
+    <article class="per k-grn"><div class="cara"><img class="av" src="img/zeni.webp" alt=""><div><h3>Zeni</h3><p>Videollamadas, anexos y contratos, Chromebooks</p></div></div>
+      <ul class="puntos"><li>Presenta upgrade edu en videollamada, resuelve dudas y motiva al colegio a hacer el pilotaje</li><li>Hace la cita virtual para que Josué atienda al cliente</li><li>Participa en el cierre de los colegios que tiene a su cargo</li><li>Recibe todos los pedidos de anexos y contratos, revisa los números y le pasa a Alejandro una lista clara y detallada</li><li>Lleva con Roberto los procesos nuevos de Chromebooks</li></ul><p class="niv">Camino de cada colegio: niveles 2, 3, 5 y 6</p></article>
+    <article class="per k-blue"><div class="cara"><img class="av" src="img/roberto.webp" alt=""><div><h3>Roberto</h3><p>TI de los pilotos, Chromebooks y tiendas virtuales</p></div></div>
+      <ul class="puntos"><li>Da seguimiento a la parte técnica de los pilotos con el TI de cada colegio</li><li>Está en la cita semanal del piloto: cómo va, qué falta y qué dudas hay</li><li>Participa en el cierre de los colegios que tiene a su cargo</li><li>Lleva con Zeni los procesos nuevos de Chromebooks</li><li>Construye con Josué las tiendas virtuales de todos los colegios</li></ul><p class="niv">Camino de cada colegio: niveles 4, 5 y 6</p></article>
+    <article class="per k-red"><div class="cara"><img class="av" src="img/vicky.webp" alt=""><div><h3>Vicky</h3><p>Seguimiento académico y coaches</p></div></div>
+      <ul class="puntos"><li>Da seguimiento a la parte académica de los pilotos</li><li>Está en la cita semanal del piloto: cómo va, qué falta y qué dudas hay</li><li>Da seguimiento a los coaches: Nohemy, Miguel y Judith</li><li>Participa en el cierre de los colegios que tiene a su cargo</li></ul><p class="niv">Camino de cada colegio: niveles 4 y 5</p></article>
+    <article class="per k-yel"><div class="cara"><img class="av" src="img/alejandro.webp" alt=""><div><h3>Alejandro</h3><p>Anexos, contratos y documentos</p></div></div>
+      <ul class="puntos"><li>Elabora los anexos y contratos con la lista que le pasa Zeni</li><li>Lleva con Martín los documentos y los contratos hasta la firma</li></ul><p class="niv">Camino de cada colegio: nivel 6</p></article>
+    <article class="per k-blue"><div class="cara"><img class="av" src="img/nohemy.webp" alt=""><div><h3>Nohemy</h3><p>Coach de pilotos antiguos y nuevos</p></div></div>
+      <ul class="puntos"><li>Acompaña a los docentes durante el pilotaje</li><li>Atiende pilotos antiguos con Miguel y pilotos nuevos con Judith</li></ul><p class="niv">Camino de cada colegio: nivel 4</p></article>
+    <article class="per k-grn"><div class="cara"><img class="av" src="img/miguel.webp" alt=""><div><h3>Miguel</h3><p>Coach de pilotos antiguos</p></div></div>
+      <ul class="puntos"><li>Acompaña a los docentes durante el pilotaje</li><li>Atiende los pilotos antiguos con Nohemy</li></ul><p class="niv">Camino de cada colegio: nivel 4</p></article>
+    <article class="per k-red"><div class="cara"><img class="av" src="img/judith.webp" alt=""><div><h3>Judith</h3><p>Coach de pilotos nuevos</p></div></div>
+      <ul class="puntos"><li>Acompaña a los docentes durante el pilotaje</li><li>Atiende los pilotos nuevos con Nohemy</li></ul><p class="niv">Camino de cada colegio: nivel 4</p></article>
   </div>
   <p class="junta"><span class="caras mini"><img src="img/josue.webp" alt=""><img src="img/martin.webp" alt=""></span><b>Reunión semanal de Josué y Martín</b><span>Números, colegios detenidos, pilotos, cierres y renovaciones</span></p>
 </div></section>
@@ -376,7 +349,7 @@ a.res:hover h3{text-decoration:underline}
 <!-- El motor de movimiento al final. Si no carga, la página se ve completa y quieta. -->
 <script src="../../compartidos/js/motion.js"></script>
 <script>
-  ['rejCamino','rejCierres','rejTareas','rejDias','rejJueves','rejCom1','rejCom2','rejCom3','rejNoche'].forEach(function (id) {
+  ['rejEquipo','rejCamino','rejCierres','rejTareas','rejDias','rejJueves','rejCom1','rejCom2','rejCom3','rejNoche'].forEach(function (id) {
     Motion.stagger(document.getElementById(id), 70);
     Motion.revealAll('#' + id + ' > *');
   });

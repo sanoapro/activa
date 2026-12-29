@@ -88,7 +88,7 @@ Presentacion-activa/
 │   │   ├── index.html            Motor del Piloto · sin contacto · colegios con código, sin nombre
 │   │   ├── og.png · og-source.html
 │   │   └── README.md
-│   ├── organizacion/             INTERNA, SOLO LIGA DIRECTA: organigrama, tareas y reunión de equipo, ene–jun 2027
+│   ├── organizacion/             INTERNA, SOLO LIGA DIRECTA: funciones de cada persona, tareas y reunión de equipo, ene–jun 2027
 │   │   ├── index.html            Sin nombres de colegios, teléfonos ni precios
 │   │   ├── img/                  Fotos del equipo, 240 px
 │   │   ├── og.png · og-source.html
