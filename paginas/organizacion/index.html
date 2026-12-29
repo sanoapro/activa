@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>activa · Organización enero a junio 2027</title>
-<meta name="description" content="Cómo se organiza el equipo de activa de enero a junio de 2027: quién hace qué, quién da seguimiento a quién y cómo avanza cada colegio.">
+<meta name="description" content="Cómo se organiza el equipo de activa de enero a junio de 2027: quién hace qué, quién da seguimiento a quién, cómo avanza cada colegio y el horario de la reunión de equipo del 7 al 10 de enero.">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='11' height='11' rx='3' fill='%234285f4'/%3E%3Crect x='18' y='3' width='11' height='11' rx='3' fill='%23ea4335'/%3E%3Crect x='3' y='18' width='11' height='11' rx='3' fill='%23fbbc04'/%3E%3Crect x='18' y='18' width='11' height='11' rx='3' fill='%2334a853'/%3E%3C/svg%3E">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="activa">
 <meta property="og:url" content="https://sanoapro.github.io/activa/paginas/organizacion/">
 <meta property="og:title" content="Nuestra organización · activa">
-<meta property="og:description" content="Enero a junio de 2027: quién hace qué y cómo avanza cada colegio.">
+<meta property="og:description" content="Enero a junio de 2027: quién hace qué, cómo avanza cada colegio y el horario de la reunión de equipo.">
 <meta property="og:image" content="https://sanoapro.github.io/activa/paginas/organizacion/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -126,8 +126,44 @@ h1{font-size:clamp(34px,4.6vw,56px);line-height:1.05;font-weight:600}
 .mini img+img{margin-left:-8px}
 .gran .puntos li{font-size:16.5px}
 
+/* índice */
+.indice{display:flex;flex-wrap:wrap;gap:10px;margin:-6px 0 26px}
+.indice a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--k-t);color:var(--k-d);font-size:16px;font-weight:700;text-decoration:none}
+.indice a:hover{text-decoration:underline}
+.indice a:focus-visible,a.res:focus-visible{outline:3px solid var(--k-d);outline-offset:3px}
+[id]{scroll-margin-top:16px}
+
 /* tareas fijas */
 .cuatro{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+
+/* reunión de equipo */
+.baja{font-size:18px;color:var(--ink2);margin:-14px 0 22px}
+h4{font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.res{display:block;text-decoration:none;color:inherit;background:var(--k-t);border-radius:24px;padding:20px 22px 22px}
+a.res:hover h3{text-decoration:underline}
+.res .n{font-size:54px;line-height:1;font-weight:600;letter-spacing:-.03em;color:var(--k-d)}
+.res .d{font-size:16px;font-weight:700;color:var(--k-d);margin:2px 0 14px}
+.res h3,.res h4{font-size:21px}
+.res .t{font-size:15.5px;margin-top:6px}
+.nota{margin-top:18px;font-size:16px;color:var(--ink2)}
+.nota b{color:var(--ink)}
+.dia{display:flex;align-items:center;gap:20px;margin-bottom:24px}
+.dia h3{font-size:clamp(24px,2.6vw,30px);font-weight:600}
+.dia div p{font-size:17px;color:var(--ink2);margin-top:4px}
+.fecha{flex-shrink:0;width:92px;padding:12px 0 10px;border-radius:22px;background:var(--k-t);color:var(--k-d);text-align:center;font-size:15px;font-weight:700}
+.fecha b{display:block;font-size:38px;line-height:1;font-weight:600}
+.hor{list-style:none;display:grid;gap:12px}
+.fila{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
+.hora{font-weight:700;font-size:17px;padding-top:18px;white-space:nowrap}
+.blo{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:18px 20px;box-shadow:var(--sh1);display:grid;gap:10px}
+.pausa{align-items:center;color:var(--ink2)}
+.pausa .hora{padding:0;font-weight:600}
+.pausa p+p{border:1px dashed var(--line);border-width:1px 0;padding:9px 20px}
+.com{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin:30px 0 14px}
+.com h4{font-size:23px}
+.com p{font-size:17px;font-weight:700;color:var(--ink2)}
+.com+.quien{margin-bottom:14px}
 
 @media (max-width:1080px){
   .cuatro{grid-template-columns:1fr 1fr}
@@ -146,14 +182,22 @@ h1{font-size:clamp(34px,4.6vw,56px);line-height:1.05;font-weight:600}
   .yo .av{margin:0 0 0 5px;grid-row:1 / span 2}
   .yo b{align-self:end}.yo small{align-self:start}
 }
+@media (max-width:860px){.tres{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){
   .camino,.dos,.cuatro{grid-template-columns:1fr}
+  .fila{grid-template-columns:minmax(0,1fr);gap:6px}
+  .hora{padding-top:8px}
+  .pausa{gap:4px}
+  .pausa p+p{padding:8px 0}
+  .gran .cab{gap:12px}
+  .res{padding:16px 18px}
+  .res .n{font-size:42px}
   .marcas img{height:26px}
 }
 @media print{
   @page{size:letter landscape;margin:9mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .org,.paso,.gran{break-inside:avoid;box-shadow:none}
+  .org,.paso,.gran,.blo,.res{break-inside:avoid;box-shadow:none}
   h2{break-after:avoid}
   .sec,.hero{padding:14px 0}
 }
@@ -167,12 +211,20 @@ h1{font-size:clamp(34px,4.6vw,56px);line-height:1.05;font-weight:600}
   <div class="tit">
     <div>
       <h1>Nuestra <span class="gg" role="text" aria-label="organización"><i>o</i><i>r</i><i>g</i><i>a</i><i>n</i><i>i</i><i>z</i><i>a</i><i>c</i><i>i</i><i>ó</i><i>n</i></span></h1>
-      <p>Enero a junio de 2027: quién hace qué y quién da seguimiento a quién</p>
+      <p>Enero a junio de 2027: quién hace qué, quién da seguimiento a quién y nuestra reunión de equipo</p>
     </div>
     <div class="marcas"><img src="../../compartidos/img/marcas/activa.webp" alt="activa"><img src="../../compartidos/img/marcas/google-for-education-partner.webp" alt="Google for Education Partner"></div>
   </div>
 
-  <div class="org">
+  <nav class="indice" aria-label="En esta página">
+    <a class="k-blue" href="#equipo">Equipo</a>
+    <a class="k-red" href="#camino">Camino de cada colegio</a>
+    <a class="k-yel" href="#cierres">Cierres y renovaciones</a>
+    <a class="k-grn" href="#tareas">Tareas</a>
+    <a class="k-blue" href="#reunion">Reunión del 7 al 10 de enero</a>
+  </nav>
+
+  <div class="org" id="equipo">
     <div class="jefe juan k-yel"><img class="av" src="img/juan.webp" alt=""><div><b>Juan</b><small>Dirección de activa</small></div></div>
     <div class="jefe josue k-blue"><img class="av" src="img/josue.webp" alt=""><div><b>Josué</b><small>Da seguimiento al equipo. Clasifica a los clientes y lleva cierres, renovaciones y tiendas virtuales.</small></div></div>
     <ul class="gente g5">
@@ -198,7 +250,7 @@ h1{font-size:clamp(34px,4.6vw,56px);line-height:1.05;font-weight:600}
 </div></section>
 
 <section class="sec gris"><div class="wrap">
-  <h2>El camino de cada colegio</h2>
+  <h2 id="camino">El camino de cada colegio</h2>
   <ol class="camino" id="rejCamino">
     <li class="paso k-blue"><div class="cab"><span class="num">1</span><h3>Llamadas y citas</h3></div>
       <div class="quien"><span><img src="img/fernanda.webp" alt="">Fer</span><span><img src="img/beto.webp" alt="">Beto</span></div>
@@ -228,7 +280,7 @@ h1{font-size:clamp(34px,4.6vw,56px);line-height:1.05;font-weight:600}
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <h2>Cierres y renovaciones</h2>
+  <h2 id="cierres">Cierres y renovaciones</h2>
   <div class="dos" id="rejCierres">
     <article class="gran k-grn"><div class="cab"><div class="caras"><img class="av" src="img/martin.webp" alt=""><img class="av" src="img/josue.webp" alt=""></div><div><h3>Cierres</h3><p>Martín y Josué</p></div></div>
       <ul class="puntos"><li>Colegios que terminan su piloto o compran directo</li><li>Reunión de cierre, números finales y firma</li><li>Si no firman: Google Reference Trip, reunión con padres, reunión con profesores o negociación especial</li></ul></article>
@@ -238,7 +290,7 @@ h1{font-size:clamp(34px,4.6vw,56px);line-height:1.05;font-weight:600}
 </div></section>
 
 <section class="sec gris"><div class="wrap">
-  <h2>A quién le toca cada tarea</h2>
+  <h2 id="tareas">A quién le toca cada tarea</h2>
   <div class="cuatro" id="rejTareas">
     <article class="paso k-red"><h3>Anexos y contratos</h3><div class="quien"><span><img src="img/zeni.webp" alt="">Zeni</span><span><img src="img/alejandro.webp" alt="">Alejandro</span></div>
       <ul class="puntos"><li>Todos los pedidos van a Zeni, nunca directo a Alejandro</li><li>Zeni revisa los números y le pasa a Alejandro una lista clara y detallada</li><li>Alejandro elabora los anexos y contratos</li></ul></article>
@@ -251,13 +303,73 @@ h1{font-size:clamp(34px,4.6vw,56px);line-height:1.05;font-weight:600}
   </div>
 </div></section>
 
+<section class="sec"><div class="wrap">
+  <h2 id="reunion">Reunión de equipo</h2>
+  <p class="baja">Del jueves 7 al domingo 10 de enero de 2027</p>
+  <div class="cuatro" id="rejDias">
+    <a class="res k-blue" href="#jueves"><p class="n">7</p><p class="d">jueves</p><h3>Análisis y plan</h3><p class="t">Cómo nos fue, el Semáforo y el plan del semestre</p></a>
+    <article class="res k-red"><p class="n">8</p><p class="d">viernes</p><h3>Capacitación</h3><p class="t">Capacitación personalizada para cada comercial y capacitación en activa HUB</p></article>
+    <a class="res k-yel" href="#sabado"><p class="n">9</p><p class="d">sábado</p><h3>Comisiones y convivio</h3><p class="t">Tres comisiones, asamblea general y salida en la noche</p></a>
+    <article class="res k-grn"><p class="n">10</p><p class="d">domingo</p><h3>Regreso</h3><p class="t">Cada quien vuelve a casa</p></article>
+  </div>
+  <p class="nota"><b>Empezamos el jueves a las 11:00.</b> Las demás horas pueden moverse.</p>
+
+  <div class="dia k-blue" id="jueves" style="margin-top:44px"><p class="fecha"><b>7</b>jueves</p><div><h3>Análisis y plan de trabajo</h3><p>Todos juntos. Alejandro nos acompaña para ir viendo dónde entra su trabajo</p></div></div>
+  <ol class="hor" id="rejJueves">
+    <li class="fila k-blue"><p class="hora">11:00 a 12:15</p><div class="blo"><h4>Análisis del semestre</h4><ul class="puntos"><li>Lo que salió bien y lo que no, en colegios nuevos y en renovaciones</li></ul></div></li>
+    <li class="fila k-red"><p class="hora">12:15 a 14:15</p><div class="blo"><h4>Semáforo, colegio por colegio</h4><ul class="puntos"><li>Revisamos cada colegio del Semáforo: cómo va y qué le falta</li></ul></div></li>
+    <li class="fila pausa"><p class="hora">14:15 a 15:30</p><p>Comida</p></li>
+    <li class="fila k-yel"><p class="hora">15:30 a 16:45</p><div class="blo"><h4>Plan de trabajo del siguiente semestre</h4><ul class="puntos"><li>Presentamos el plan de esta página: el equipo, el camino de cada colegio, cierres, renovaciones y tareas</li></ul></div></li>
+    <li class="fila k-grn"><p class="hora">16:45 a 18:15</p><div class="blo"><h4>Acciones para cierre y seguimiento</h4><ul class="puntos"><li>Acciones precisas para los colegios nuevos y para las renovaciones</li><li>Cada acción sale con responsable y fecha</li></ul></div></li>
+  </ol>
+</div></section>
+
+<section class="sec gris"><div class="wrap">
+  <div class="dia k-yel" id="sabado"><p class="fecha"><b>9</b>sábado</p><div><h3>Trabajo por comisiones</h3><p>Tres comisiones, asamblea general y convivio</p></div></div>
+  <div class="com"><h4>Comisión 1</h4><p>9:00 a 11:00</p></div>
+  <div class="tres" id="rejCom1">
+    <article class="paso k-blue"><h4>Pilotos</h4><div class="quien"><span><img src="img/martin.webp" alt="">Martín</span><span><img src="img/roberto.webp" alt="">Roberto</span><span><img src="img/vicky.webp" alt="">Vicky</span></div>
+      <ul class="puntos"><li>Plan de trabajo de los pilotos</li></ul></article>
+    <article class="paso k-red"><h4>Captación</h4><div class="quien"><span><img src="img/josue.webp" alt="">Josué</span><span><img src="img/beto.webp" alt="">Beto</span><span><img src="img/fernanda.webp" alt="">Fer</span></div>
+      <ul class="puntos"><li>Plan de captación</li><li>Call center</li><li>Citas</li></ul></article>
+    <article class="paso k-grn"><h4>Contratos</h4><div class="quien"><span><img src="img/zeni.webp" alt="">Zeni</span><span><img src="img/alejandro.webp" alt="">Alejandro</span></div>
+      <ul class="puntos"><li>Tener todos los machotes de los contratos de renovación</li><li>Dejar avanzadas las cartas de intención</li></ul></article>
+  </div>
+  <div class="com"><h4>Comisión 2</h4><p>11:15 a 13:15</p></div>
+  <div class="tres" id="rejCom2">
+    <article class="paso k-blue"><h4>Cartas de intención y cierre</h4><div class="quien"><span><img src="img/josue.webp" alt="">Josué</span><span><img src="img/vicky.webp" alt="">Vicky</span><span><img src="img/roberto.webp" alt="">Roberto</span></div>
+      <ul class="puntos"><li>Cartas de intención</li><li>Seguimientos para el cierre</li></ul></article>
+    <article class="paso k-grn"><h4>Contratos más simples</h4><div class="quien"><span><img src="img/martin.webp" alt="">Martín</span><span><img src="img/zeni.webp" alt="">Zeni</span><span><img src="img/alejandro.webp" alt="">Alejandro</span></div>
+      <ul class="puntos"><li>Contrato de seminuevos</li><li>Contrato sin equipos</li></ul></article>
+    <article class="paso k-red"><h4>Materiales y canales</h4><div class="quien"><span><img src="img/fernanda.webp" alt="">Fer</span><span><img src="img/beto.webp" alt="">Beto</span></div>
+      <ul class="puntos"><li>Lista de materiales de seguimiento y promoción</li><li>Canales de comunicación</li></ul></article>
+  </div>
+  <ol class="hor" style="margin-top:26px">
+    <li class="fila pausa"><p class="hora">13:15 a 14:30</p><p>Comida</p></li>
+  </ol>
+  <div class="com"><h4>Comisión 3</h4><p>14:30 a 16:30</p></div>
+  <div class="quien k-yel"><span><img src="img/martin.webp" alt="">Martín</span><span><img src="img/josue.webp" alt="">Josué</span><span><img src="img/fernanda.webp" alt="">Fer</span><span><img src="img/beto.webp" alt="">Beto</span><span><img src="img/zeni.webp" alt="">Zeni</span><span><img src="img/roberto.webp" alt="">Roberto</span><span><img src="img/vicky.webp" alt="">Vicky</span><span><img src="img/alejandro.webp" alt="">Alejandro</span></div>
+  <div class="tres" id="rejCom3">
+    <article class="paso k-blue"><h4>Dudas de ventas</h4>
+      <ul class="puntos"><li>Ponencia con todas las dudas que salen al vender</li></ul></article>
+    <article class="paso k-red"><h4>Preguntas y respuestas</h4>
+      <ul class="puntos"><li>Sesión abierta para resolverlas entre todos</li></ul></article>
+    <article class="paso k-yel"><h4>Capacitación de ventas</h4>
+      <ul class="puntos"><li>Con lo que salga armamos la capacitación</li></ul></article>
+  </div>
+  <div class="dos" id="rejNoche" style="margin-top:30px">
+    <article class="res k-grn"><p class="d">16:30 a 18:00</p><h4>Asamblea general y cierre</h4><p class="t">Revisamos todos los acuerdos de las comisiones</p></article>
+    <article class="res k-yel"><p class="d">20:30</p><h4>Convivio</h4><p class="t">Salimos en la noche todos juntos. Lugar por confirmar</p></article>
+  </div>
+</div></section>
+
 </main>
 <div class="franja"></div>
 
 <!-- El motor de movimiento al final. Si no carga, la página se ve completa y quieta. -->
 <script src="../../compartidos/js/motion.js"></script>
 <script>
-  ['rejCamino','rejCierres','rejTareas'].forEach(function (id) {
+  ['rejCamino','rejCierres','rejTareas','rejDias','rejJueves','rejCom1','rejCom2','rejCom3','rejNoche'].forEach(function (id) {
     Motion.stagger(document.getElementById(id), 70);
     Motion.revealAll('#' + id + ' > *');
   });
