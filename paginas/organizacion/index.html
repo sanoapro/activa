@@ -130,6 +130,13 @@ a.res:hover h3{text-decoration:underline}
 .res .d{font-size:16px;font-weight:700;color:var(--k-d);margin:2px 0 14px}
 .res h3,.res h4{font-size:21px}
 .res .t{font-size:15.5px;margin-top:6px}
+.lugar{display:flex;align-items:center;gap:14px 18px;margin-top:16px;padding:18px 22px;border:1px solid var(--line);border-radius:24px;background:var(--white);box-shadow:var(--sh1)}
+.lugar svg{flex-shrink:0}
+.lugar div{flex:1;min-width:0}
+.lugar p{font-size:16.5px;margin-top:3px}
+.lugar a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:999px;background:#1a73e8;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.lugar a:hover{background:#174ea6}
+.lugar a:focus-visible{outline:3px solid #174ea6;outline-offset:3px}
 .nota{margin-top:18px;font-size:16px;color:var(--ink2)}
 .nota b{color:var(--ink)}
 .dia{display:flex;align-items:center;gap:20px;margin-bottom:24px}
@@ -165,6 +172,8 @@ a.res:hover h3{text-decoration:underline}
   .equipo{grid-template-columns:minmax(0,1fr)}
   .per,.per.lid,.per:last-child{grid-column:auto;padding:18px}
   .lid .av{width:84px;height:84px}
+  .lugar{flex-wrap:wrap;padding:18px}
+  .lugar a{width:100%}
   .res{padding:16px 18px}
   .res .n{font-size:42px}
   .marcas img{height:26px}
@@ -291,6 +300,11 @@ a.res:hover h3{text-decoration:underline}
     <article class="res k-red"><p class="n">8</p><p class="d">viernes</p><h3>Capacitación</h3><p class="t">Capacitación personalizada para cada comercial y capacitación en activa HUB</p></article>
     <a class="res k-yel" href="#sabado"><p class="n">9</p><p class="d">sábado</p><h3>Comisiones y convivio</h3><p class="t">Tres comisiones, asamblea general y salida en la noche</p></a>
     <article class="res k-grn"><p class="n">10</p><p class="d">domingo</p><h3>Regreso</h3><p class="t">Cada quien vuelve a casa</p></article>
+  </div>
+  <div class="lugar">
+    <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path fill="#ea4335" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>
+    <div><h3>Dónde nos vemos</h3><p><b>Torre 300.</b> Av. Santa Fe 562, Santa Fe, Cuajimalpa de Morelos, 05348 Ciudad de México</p></div>
+    <a href="https://maps.app.goo.gl/wcQRGa21zU8we5Me8" target="_blank" rel="noopener">Abrir en Google Maps</a>
   </div>
   <p class="nota"><b>Empezamos el jueves a las 11:00.</b> Las demás horas pueden moverse.</p>
 
